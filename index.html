@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ريشة — أسعار طفرات الطيور</title>
+<meta name="description" content="ريشة — أسعار طفرات الطيور في مصر وخارجها: لوحة أسعار، سوق، عيادات، منتجات وطلبات." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="icon" href="img/mark.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<!-- شريط الأسعار المتحرك -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track" id="tickerTrack"></div>
+</div>
+
+<!-- الهيدر -->
+<header class="site-head" id="siteHead">
+  <a class="brand" href="#top">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="34" height="34">
+        <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37D98A"/><stop offset="1" stop-color="#1FA97B"/></linearGradient></defs>
+        <path d="M24 6c8 0 14 5.4 14 12.6 0 3.6-1.5 6.4-3.7 8.4 1.6 5.2.4 11-3.4 15-1-4.4-3.4-7.6-7.2-9.4-3.4-1.6-6.6-2.2-9.8-1.6C17 27.6 20 23.8 20 19.4 20 13.6 21.4 9.8 24 6Z" fill="url(#bm)"/>
+        <circle cx="30" cy="16.5" r="2" fill="#04110D"/>
+        <path d="M38 20.5c3.4.6 5.6 2.6 6 5.6-2.6-.6-4.8-2-6.4-4.2Z" fill="#E8B44A"/>
+      </svg>
+    </span>
+    <span class="brand__name" data-i18n="brand">ريشة</span>
+    <span class="brand__sub" data-i18n="brandSub">لوحة أسعار حيّة</span>
+  </a>
+
+  <nav class="nav" id="mainNav">
+    <a href="#bourse" data-i18n="navBourse">البورصة</a>
+    <a href="#market" data-i18n="navMarket">السوق</a>
+    <a href="#clinics" data-i18n="navClinics">العيادات</a>
+    <a href="#products" data-i18n="navProducts">المنتجات</a>
+    <a href="#requests" data-i18n="navRequests">الطلبات</a>
+  </nav>
+
+  <div class="head-actions">
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">
+      <span id="langLabel">EN</span>
+    </button>
+    
+    <button class="burger" id="burger" type="button" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- الهيرو -->
+<section class="hero">
+  <div class="hero__media">
+    <img src="img/macaw-1.jpg" alt="مكاو أزرق وذهبي" class="hero__img" />
+    <div class="hero__veil"></div>
+  </div>
+  <div class="hero__inner">
+   <div class="hero__copy">
+    <p class="hero__eyebrow" data-i18n="heroEyebrow">الأسعار أول بأول</p>
+    <h1 class="hero__title" data-i18n="heroTitle">سعر كل طفرة،<br />في لحظتها.</h1>
+    <p class="hero__lead" data-i18n="heroLead">ريشة لوحة أسعار حيّة لأكثر من 500 طفرة في البادجي والكوكاتيل واللاف بيرد والمكاو والأفريقي — مع سوق مفتوح، عيادات بيطرية، منتجات، وطلبات شراء في مكان واحد.</p>
+    <div class="hero__cta">
+      <a href="#bourse" class="btn btn--primary" data-i18n="ctaBourse">افتح البورصة</a>
+      <a href="#requests" class="btn btn--outline" data-i18n="ctaRequest">اطلب طفرة</a>
+    </div>
+   </div>
+
+    <div class="index-card" id="indexCard">
+      <div class="index-card__top">
+        <span class="index-card__label" data-i18n="indexLabel">مؤشر ريشة</span>
+        <span class="pulse" aria-hidden="true"></span>
+      </div>
+      <div class="index-card__value"><span id="indexValue">—</span><span class="index-card__cur" data-i18n="cur">ج.م</span></div>
+      <div class="index-card__change" id="indexChange">—</div>
+      <div class="index-card__meta" id="indexMeta">—</div>
+    </div>
+  </div>
+  <div class="hero__strip" id="heroStrip"></div>
+</section>
+
+<!-- أرقام -->
+<section class="stats">
+  <div class="stat reveal"><b id="statMutations">0</b><span data-i18n="statMutations">طفرة مسعّرة</span></div>
+  <div class="stat reveal"><b id="statSpecies">0</b><span data-i18n="statSpecies">أنواع طيور</span></div>
+  <div class="stat reveal"><b id="statListings">0</b><span data-i18n="statListings">إعلان في السوق</span></div>
+  <div class="stat reveal"><b id="statClinics">0</b><span data-i18n="statClinics">عيادة بيطرية</span></div>
+</section>
+
+<!-- البورصة -->
+<section class="section" id="bourse">
+  <div class="section__head">
+    <div>
+      <p class="kicker" data-i18n="kickerBourse">السوق الآن</p>
+      <h2 data-i18n="titleBourse">لوحة البورصة</h2>
+      <p class="section__sub" data-i18n="subBourse">أسعار تُحدَّث من إدارة ريشة. اضغط على أي طفرة لعرض التفاصيل.</p>
+    </div>
+    <div class="movers" id="movers"></div>
+  </div>
+
+  <div class="filters">
+    <div class="species-chips" id="speciesChips"></div>
+    <div class="filter-row">
+      <div class="field field--search">
+        <input id="searchInput" type="search" placeholder="ابحث عن طفرة…" data-i18n-ph="searchPh" />
+        <span class="field__icon" aria-hidden="true">⌕</span>
+      </div>
+      <select id="categorySelect" class="field" aria-label="inheritance">
+        <option value="" data-i18n="allCats">كل أنواع الوراثة</option>
+        <option value="dominant" data-i18n="catDominant">سائدة</option>
+        <option value="recessive" data-i18n="catRecessive">متنحية</option>
+        <option value="sex-linked" data-i18n="catSexLinked">مرتبطة بالجنس</option>
+        <option value="combination" data-i18n="catCombination">مركّبة</option>
+      </select>
+      <select id="sortSelect" class="field" aria-label="sort">
+        <option value="default" data-i18n="sortDefault">الترتيب الافتراضي</option>
+        <option value="change" data-i18n="sortChange">أعلى تغير</option>
+        <option value="price" data-i18n="sortPrice">أعلى سعر</option>
+        <option value="name" data-i18n="sortName">أبجدي</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="board" id="board"></div>
+  <div class="board__foot">
+    <span id="boardCount"></span>
+    <button class="btn btn--outline" id="loadMore" data-i18n="loadMore">عرض المزيد</button>
+  </div>
+</section>
+
+<!-- السوق -->
+<section class="section section--alt" id="market">
+  <div class="section__head">
+    <div>
+      <p class="kicker" data-i18n="kickerMarket">بيع وشراء</p>
+      <h2 data-i18n="titleMarket">السوق</h2>
+      <p class="section__sub" data-i18n="subMarket">إعلانات من مربّين ومحلات. تواصل مباشرة مع البائع.</p>
+    </div>
+  </div>
+  <div class="cards" id="marketGrid"></div>
+</section>
+
+<!-- العيادات -->
+<section class="section" id="clinics">
+  <div class="section__head">
+    <div>
+      <p class="kicker" data-i18n="kickerClinics">رعاية</p>
+      <h2 data-i18n="titleClinics">العيادات</h2>
+      <p class="section__sub" data-i18n="subClinics">عيادات ومعامل متخصصة في الطيور.</p>
+    </div>
+  </div>
+  <div class="cards cards--clinics" id="clinicsGrid"></div>
+</section>
+
+<!-- المنتجات -->
+<section class="section section--alt" id="products">
+  <div class="section__head">
+    <div>
+      <p class="kicker" data-i18n="kickerProducts">متجر</p>
+      <h2 data-i18n="titleProducts">المنتجات</h2>
+      <p class="section__sub" data-i18n="subProducts">أقفاص، أكل، مستلزمات تفريخ وأدوية.</p>
+    </div>
+  </div>
+  <div class="cards cards--products" id="productsGrid"></div>
+</section>
+
+<!-- الطلبات -->
+<section class="section" id="requests">
+  <div class="section__head">
+    <div>
+      <p class="kicker" data-i18n="kickerRequests">لمّ الطلبات</p>
+      <h2 data-i18n="titleRequests">الطلبات</h2>
+      <p class="section__sub" data-i18n="subRequests">مشترون يطلبون طفرات محددة. لو عندك العرض، تواصل معهم.</p>
+    </div>
+  </div>
+  <div class="cards cards--requests" id="requestsGrid"></div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot__brand">
+    <span class="brand__name">ريشة</span>
+    <p data-i18n="footLine">ريشة — بيانات الأسعار يديرها الفريق وتُحدَّث دوريًا.</p>
+  </div>
+  <div class="foot__cols">
+    <div>
+      <h4 data-i18n="footSections">الأقسام</h4>
+      <a href="#bourse" data-i18n="navBourse">البورصة</a>
+      <a href="#market" data-i18n="navMarket">السوق</a>
+      <a href="#clinics" data-i18n="navClinics">العيادات</a>
+      <a href="#products" data-i18n="navProducts">المنتجات</a>
+      <a href="#requests" data-i18n="navRequests">الطلبات</a>
+    </div>
+    <div>
+      <h4 data-i18n="footInfo">معلومات</h4>
+      
+      <a href="#disclaimer" data-i18n="footDisclaimer">إخلاء مسؤولية</a>
+    </div>
+  </div>
+  <p class="foot__note" id="disclaimer" data-i18n="disclaimer">الأسعار تُدخل يدويًا من إدارة ريشة وتُحدَّث دوريًا، وليست تغذية آلية من سوق.</p>
+  <p class="foot__credits">صور الطيور من Wikimedia Commons (CC) — التفاصيل في <code>public/img/credits.json</code></p>
+</footer>
+
+<!-- مودال تفاصيل الطفرة -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true">
+    <button class="modal__close" data-close aria-label="close">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/static-data.js"></script>
+<script src="js/static-api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

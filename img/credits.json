@@ -1,0 +1,32 @@
+[
+ {
+  "file": "budgie-1.jpg",
+  "subject": "Budgerigar",
+  "source": "https://en.wikipedia.org/wiki/Budgerigar",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Budgerigar-male-strzelecki-qld.jpg/330px-Budgerigar-male-strzelecki-qld.jpg"
+ },
+ {
+  "file": "cockatiel-1.jpg",
+  "subject": "Cockatiel",
+  "source": "https://en.wikipedia.org/wiki/Cockatiel",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Cockatiel_3.jpg/330px-Cockatiel_3.jpg"
+ },
+ {
+  "file": "lovebird-1.jpg",
+  "subject": "Rosy-faced_lovebird",
+  "source": "https://en.wikipedia.org/wiki/Rosy-faced_lovebird",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Rosy-faced_lovebird_%28Agapornis_roseicollis_roseicollis%29_2.jpg/330px-Rosy-faced_lovebird_%28Agapornis_roseicollis_roseicollis%29_2.jpg"
+ },
+ {
+  "file": "macaw-1.jpg",
+  "subject": "Blue-and-yellow_macaw",
+  "source": "https://en.wikipedia.org/wiki/Blue-and-yellow_macaw",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ara_ararauna_Luc_Viatour.jpg/330px-Ara_ararauna_Luc_Viatour.jpg"
+ },
+ {
+  "file": "grey-1.jpg",
+  "subject": "Grey_parrot",
+  "source": "https://en.wikipedia.org/wiki/Grey_parrot",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Perroquet_%C3%A0_Yampopo_Beach_-_Douala.jpg/330px-Perroquet_%C3%A0_Yampopo_Beach_-_Douala.jpg"
+ }
+]
