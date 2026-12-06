@@ -88,7 +88,7 @@ function rowHTML(m) {
   const up = m.change >= 0;
   const name = window.LANG === 'ar' ? m.nameAr : m.nameEn;
   const alt = window.LANG === 'ar' ? m.nameEn : m.nameAr;
-  const img = m.image || ('/img/mutation/' + encodeURIComponent(m.id) + '.svg');
+  const img = m.image || ('img/mutation/' + encodeURIComponent(m.id) + '.svg');
   return `<div class="row" data-id="${esc(m.id)}">
     <div class="mut">
       <img src="${esc(img)}" alt="${esc(name)}" loading="lazy" />
@@ -122,7 +122,7 @@ function openModal(id) {
   const up = m.change >= 0;
   const name = window.LANG === 'ar' ? m.nameAr : m.nameEn;
   const alt = window.LANG === 'ar' ? m.nameEn : m.nameAr;
-  const img = m.image || ('/img/mutation/' + encodeURIComponent(m.id) + '.svg');
+  const img = m.image || ('img/mutation/' + encodeURIComponent(m.id) + '.svg');
   $('#modalBody').innerHTML = `
     <div class="mhead">
       <img src="${esc(img)}" alt="${esc(name)}" />
@@ -149,7 +149,7 @@ function renderListings(rows) {
   $('#marketGrid').innerHTML = rows.map(l => `
     <article class="card reveal">
       <div class="card__media">
-        <img src="${esc(l.image || '/img/budgie-1.jpg')}" alt="${esc(l.titleAr)}" loading="lazy" />
+        <img src="${esc(l.image || 'img/budgie-1.jpg')}" alt="${esc(l.titleAr)}" loading="lazy" />
         <span class="card__badge">${t('sp')[l.species] || ''} · ${esc(l.mutationAr || '')}</span>
       </div>
       <div class="card__body">
